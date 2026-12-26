@@ -216,7 +216,7 @@ async function doBackup(kind){
   const d={};for(const t of BT)d[t]=await allRows(t);
   const stamp=new Date().toISOString().slice(0,10);
   if(kind==='json'){dlFile(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}),'waqooyi-bari-backup-'+stamp+'.json')}
-  else{await lib('xlsx');const wb=XLSX.utils.book_new();BT.forEach(t=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(d[t].length?d[t]:[{}]),t));XLSX.writeFile(wb,'waqooyi-bari-backup-'+stamp+'.xlsx')}<script src="submit.js"></script>
+  else{await lib('xlsx');const wb=XLSX.utils.book_new();BT.forEach(t=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(d[t].length?d[t]:[{}]),t));XLSX.writeFile(wb,'waqooyi-bari-backup-'+stamp+'.xlsx')}
   try{localStorage.setItem('lastBackup',stamp)}catch(e){}
   show();
 }
@@ -226,6 +226,16 @@ V.Backup=async function(){
 };
 boot();
 </script>
+<script src="signup.js"></script>
+<script src="fix.js"></script>
+<script src="addons.js"></script>
+<script src="addons2.js"></script>
+<script src="papers.js"></script>
+<script src="reportcard.js"></script>
+<script src="smallmarks.js"></script>
+<script src="submit.js"></script>
+<script src="attendance.js"></script>
+<script src="bulk.js"></script>
+<script src="layout.js"></script>
 </body>
-</html><script src="signup.js"></script>
-<script src="fix.js"></script><script src="addons.js"></script><script src="addons2.js"></script><script src="attendance.js"></script><script src="layout.js"></script><script src="reportcard.js"></script>
+</html>
